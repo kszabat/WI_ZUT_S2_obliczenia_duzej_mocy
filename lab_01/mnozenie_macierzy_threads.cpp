@@ -5,8 +5,10 @@
 #include <random>
 #include <fstream>
 
-const int MATRIX_SIZE = 1024;
-const int THREADS_NUMBER = 2;
+std::ofstream file("results.txt");
+
+int MATRIX_SIZE = 2048;
+int THREADS_NUMBER = 2;
 
 std::vector<std::vector<int>> left_matrix;
 std::vector<std::vector<int>> right_matrix;
@@ -107,25 +109,55 @@ void multiply_matrices_threads(bool transposed = false) {
     }
 }
 
-
-int main() {
-    generate_matrices();
+void main_threads_func() {
+    std::cout << "Number of threads: " << THREADS_NUMBER << std::endl;
+    file << "Number of threads: " << THREADS_NUMBER << std::endl;
 
     auto start = std::chrono::high_resolution_clock::now();
     multiply_matrices_threads(false);
     auto end = std::chrono::high_resolution_clock::now();
 
     std::chrono::duration<double> elapsed_seconds = end - start;
-    std::cout << "Elapsed time: " << elapsed_seconds.count() << "s\n";
-
+    std::cout << "Elapsed time (threads): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (threads): " << elapsed_seconds.count() << "s\n";
 
     start = std::chrono::high_resolution_clock::now();
     multiply_matrices_threads(true);
     end = std::chrono::high_resolution_clock::now();
 
     elapsed_seconds = end - start;
-    std::cout << "Elapsed time (transposed): " << elapsed_seconds.count() << "s\n";
+    std::cout << "Elapsed time (threads, transposed): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (threads, transposed): " << elapsed_seconds.count() << "s\n";
+}
 
+
+int main() {
+    generate_matrices();
+
+    // sequential
+    auto start = std::chrono::high_resolution_clock::now();
+    multiply_matrices_standard();
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::chrono::duration<double> elapsed_seconds = end - start;
+    std::cout << "Elapsed time (sequential): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (sequential): " << elapsed_seconds.count() << "s\n";
+
+    start = std::chrono::high_resolution_clock::now();
+    multiply_matrices_transposed();
+    end = std::chrono::high_resolution_clock::now();
+
+    elapsed_seconds = end - start;
+    std::cout << "Elapsed time (sequential, transposed): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (sequential, transposed): " << elapsed_seconds.count() << "s\n";
+
+    // threads
+    for (int i = 2; i <= 12; i += 2) {
+        THREADS_NUMBER = i;
+        main_threads_func();
+    }
+
+    file.close();
 
     return 0;
 }
