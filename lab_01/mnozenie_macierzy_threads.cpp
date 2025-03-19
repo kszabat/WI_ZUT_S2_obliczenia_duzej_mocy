@@ -8,7 +8,7 @@
 std::ofstream file("results.txt");
 
 int MATRIX_SIZE = 2048;
-int THREADS_NUMBER = 2;
+int THREADS_NUMBER;
 
 std::vector<std::vector<int>> left_matrix;
 std::vector<std::vector<int>> right_matrix;
@@ -130,27 +130,56 @@ void main_threads_func() {
     file << "Elapsed time (threads, transposed): " << elapsed_seconds.count() << "s\n";
 }
 
+void display_matrices() {
+    std::cout << "Left matrix:\n";
+    for (const auto& row : left_matrix) {
+        for (const auto& elem : row) {
+            std::cout << elem << " ";
+        }
+        std::cout << "\n";
+    }
+
+    std::cout << "Right matrix:\n";
+    for (const auto& row : right_matrix) {
+        for (const auto& elem : row) {
+            std::cout << elem << " ";
+        }
+        std::cout << "\n";
+    }
+
+    std::cout << "Result matrix:\n";
+    for (const auto& row : result_matrix) {
+        for (const auto& elem : row) {
+            std::cout << elem << " ";
+        }
+        std::cout << "\n";
+    }
+}
+
 
 int main() {
     generate_matrices();
 
     // sequential
-    auto start = std::chrono::high_resolution_clock::now();
-    multiply_matrices_standard();
-    auto end = std::chrono::high_resolution_clock::now();
+    // auto start = std::chrono::high_resolution_clock::now();
+    // multiply_matrices_standard();
+    // auto end = std::chrono::high_resolution_clock::now();
 
-    std::chrono::duration<double> elapsed_seconds = end - start;
-    std::cout << "Elapsed time (sequential): " << elapsed_seconds.count() << "s\n";
-    file << "Elapsed time (sequential): " << elapsed_seconds.count() << "s\n";
+    // std::chrono::duration<double> elapsed_seconds = end - start;
+    // std::cout << "Elapsed time (sequential): " << elapsed_seconds.count() << "s\n";
+    // file << "Elapsed time (sequential): " << elapsed_seconds.count() << "s\n";
 
-    start = std::chrono::high_resolution_clock::now();
-    multiply_matrices_transposed();
-    end = std::chrono::high_resolution_clock::now();
+    // start = std::chrono::high_resolution_clock::now();
+    // multiply_matrices_transposed();
+    // end = std::chrono::high_resolution_clock::now();
 
-    elapsed_seconds = end - start;
-    std::cout << "Elapsed time (sequential, transposed): " << elapsed_seconds.count() << "s\n";
-    file << "Elapsed time (sequential, transposed): " << elapsed_seconds.count() << "s\n";
+    // elapsed_seconds = end - start;
+    // std::cout << "Elapsed time (sequential, transposed): " << elapsed_seconds.count() << "s\n";
+    // file << "Elapsed time (sequential, transposed): " << elapsed_seconds.count() << "s\n";
 
+
+    THREADS_NUMBER = 1;
+    main_threads_func();
     // threads
     for (int i = 2; i <= 12; i += 2) {
         THREADS_NUMBER = i;
@@ -158,6 +187,8 @@ int main() {
     }
 
     file.close();
+
+    // display_matrices();
 
     return 0;
 }
