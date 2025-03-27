@@ -1,24 +1,48 @@
 Number of threads: 1
-Elapsed time (threads): 8.54107s
-Elapsed time (threads, transposed): 0.000719034s
+Elapsed time (static): 1.70966s
+Elapsed time (dynamic, fragmented): 2.55082s
+Elapsed time (dynamic, linear): 8.76788s
+Elapsed time (dynamic, linear, transposed): 0.469268s
+Elapsed time (Eigen): 0.632533s
 Number of threads: 2
-Elapsed time (threads): 4.24179s
-Elapsed time (threads, transposed): 0.000695321s
+Elapsed time (static): 0.865974s
+Elapsed time (dynamic, fragmented): 1.53201s
+Elapsed time (dynamic, linear): 4.23834s
+Elapsed time (dynamic, linear, transposed): 0.298802s
+Elapsed time (Eigen): 0.633138s
 Number of threads: 3
-Elapsed time (threads): 2.83681s
-Elapsed time (threads, transposed): 0.000665362s
+Elapsed time (static): 0.572971s
+Elapsed time (dynamic, fragmented): 1.1261s
+Elapsed time (dynamic, linear): 2.78974s
+Elapsed time (dynamic, linear, transposed): 0.196397s
+Elapsed time (Eigen): 0.63755s
 Number of threads: 4
-Elapsed time (threads): 2.26096s
-Elapsed time (threads, transposed): 0.000977676s
+Elapsed time (static): 0.43692s
+Elapsed time (dynamic, fragmented): 1.22959s
+Elapsed time (dynamic, linear): 2.10333s
+Elapsed time (dynamic, linear, transposed): 0.158632s
+Elapsed time (Eigen): 0.641454s
 Number of threads: 5
-Elapsed time (threads): 1.77071s
-Elapsed time (threads, transposed): 0.00114082s
+Elapsed time (static): 0.354548s
+Elapsed time (dynamic, fragmented): 0.874507s
+Elapsed time (dynamic, linear): 1.67421s
+Elapsed time (dynamic, linear, transposed): 0.134338s
+Elapsed time (Eigen): 0.633817s
 Number of threads: 6
-Elapsed time (threads): 1.51277s
-Elapsed time (threads, transposed): 0.000663129s
+Elapsed time (static): 0.325915s
+Elapsed time (dynamic, fragmented): 0.850499s
+Elapsed time (dynamic, linear): 1.39442s
+Elapsed time (dynamic, linear, transposed): 0.144447s
+Elapsed time (Eigen): 0.620943s
 Number of threads: 7
-Elapsed time (threads): 1.34888s
-Elapsed time (threads, transposed): 0.00141163s
+Elapsed time (static): 0.326226s
+Elapsed time (dynamic, fragmented): 0.746463s
+Elapsed time (dynamic, linear): 1.21813s
+Elapsed time (dynamic, linear, transposed): 0.118867s
+Elapsed time (Eigen): 0.614886s
 Number of threads: 8
-Elapsed time (threads): 1.17453s
-Elapsed time (threads, transposed): 0.00197195s
+Elapsed time (static): 0.300144s
+Elapsed time (dynamic, fragmented): 0.71933s
+Elapsed time (dynamic, linear): 1.07013s
+Elapsed time (dynamic, linear, transposed): 0.11246s
+Elapsed time (Eigen): 0.62793s
