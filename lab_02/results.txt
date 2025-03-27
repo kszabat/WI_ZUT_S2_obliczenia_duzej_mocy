@@ -1,0 +1,24 @@
+Number of threads: 1
+Elapsed time (threads): 8.54107s
+Elapsed time (threads, transposed): 0.000719034s
+Number of threads: 2
+Elapsed time (threads): 4.24179s
+Elapsed time (threads, transposed): 0.000695321s
+Number of threads: 3
+Elapsed time (threads): 2.83681s
+Elapsed time (threads, transposed): 0.000665362s
+Number of threads: 4
+Elapsed time (threads): 2.26096s
+Elapsed time (threads, transposed): 0.000977676s
+Number of threads: 5
+Elapsed time (threads): 1.77071s
+Elapsed time (threads, transposed): 0.00114082s
+Number of threads: 6
+Elapsed time (threads): 1.51277s
+Elapsed time (threads, transposed): 0.000663129s
+Number of threads: 7
+Elapsed time (threads): 1.34888s
+Elapsed time (threads, transposed): 0.00141163s
+Number of threads: 8
+Elapsed time (threads): 1.17453s
+Elapsed time (threads, transposed): 0.00197195s

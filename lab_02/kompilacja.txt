@@ -1,1 +1,1 @@
-g++ mnozenie_macierzy.cpp -I ../eigen-3.4.0/
+g++ -I ../eigen-3.4.0/ mnozenie_macierzy.cpp
