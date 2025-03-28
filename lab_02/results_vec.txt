@@ -1,0 +1,48 @@
+Number of threads: 1
+Elapsed time (static): 1,52592s
+Elapsed time (dynamic, fragmented): 2,50527s
+Elapsed time (dynamic, linear): 8,95397s
+Elapsed time (dynamic, linear, transposed): 0,147745s
+Elapsed time (Eigen): 0,153605s
+Number of threads: 2
+Elapsed time (static): 0,798518s
+Elapsed time (dynamic, fragmented): 1,77344s
+Elapsed time (dynamic, linear): 4,42465s
+Elapsed time (dynamic, linear, transposed): 0,0975583s
+Elapsed time (Eigen): 0,09303s
+Number of threads: 3
+Elapsed time (static): 0,476058s
+Elapsed time (dynamic, fragmented): 1,22113s
+Elapsed time (dynamic, linear): 2,84638s
+Elapsed time (dynamic, linear, transposed): 0,0627464s
+Elapsed time (Eigen): 0,0856395s
+Number of threads: 4
+Elapsed time (static): 0,34387s
+Elapsed time (dynamic, fragmented): 0,970794s
+Elapsed time (dynamic, linear): 2,14022s
+Elapsed time (dynamic, linear, transposed): 0,0487542s
+Elapsed time (Eigen): 0,0581855s
+Number of threads: 5
+Elapsed time (static): 0,276999s
+Elapsed time (dynamic, fragmented): 0,902657s
+Elapsed time (dynamic, linear): 1,77147s
+Elapsed time (dynamic, linear, transposed): 0,0456224s
+Elapsed time (Eigen): 0,0466573s
+Number of threads: 6
+Elapsed time (static): 0,231601s
+Elapsed time (dynamic, fragmented): 0,592072s
+Elapsed time (dynamic, linear): 1,44362s
+Elapsed time (dynamic, linear, transposed): 0,0424224s
+Elapsed time (Eigen): 0,0500541s
+Number of threads: 7
+Elapsed time (static): 0,205984s
+Elapsed time (dynamic, fragmented): 0,495303s
+Elapsed time (dynamic, linear): 1,2486s
+Elapsed time (dynamic, linear, transposed): 0,0354913s
+Elapsed time (Eigen): 0,0367282s
+Number of threads: 8
+Elapsed time (static): 0,169673s
+Elapsed time (dynamic, fragmented): 0,441863s
+Elapsed time (dynamic, linear): 1,09468s
+Elapsed time (dynamic, linear, transposed): 0,0316722s
+Elapsed time (Eigen): 0,0358018s

@@ -1,1 +1,2 @@
-g++ -I ../eigen-3.4.0/ mnozenie_macierzy.cpp
+g++ -I ../eigen-3.4.0/ -O3 mnozenie_macierzy.cpp
+g++ -I ../eigen-3.4.0/ -O3 -mavx2 mnozenie_macierzy.cpp -o a_vec.out
