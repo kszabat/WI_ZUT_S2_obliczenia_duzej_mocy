@@ -4,8 +4,8 @@
 #include <thread>
 #include <chrono>
 
-const int iXmax = 800;
-const int iYmax = 800;
+const int iXmax = 2000;
+const int iYmax = 2000;
 
 const double CxMin = -2.5;
 const double CxMax = 1.5;
@@ -114,7 +114,7 @@ void run_mandelbrot(int num_threads)
 // const int NUM_THREADS = 4;
 int main()
 {
-    std::vector<int> thread_c = {1, 2, 4, 6, 8, 10, 12, 14, 16};
+    std::vector<int> thread_c = {1, 2, 4,6,8,10,12,14,16};
 
     for (auto num_threads : thread_c)
     {

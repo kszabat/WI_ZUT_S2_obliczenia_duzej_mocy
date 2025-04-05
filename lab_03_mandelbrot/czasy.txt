@@ -1,3 +1,8 @@
+
+const int iXmax = 800;
+const int iYmax = 800;
+const int IterationMax = 200;
+
 1 threads:      625 ms
 2 threads:      315 ms
 4 threads:      303 ms
@@ -18,3 +23,52 @@ flaga O3
 12 threads:     66 ms
 14 threads:     63 ms
 16 threads:     58 ms
+
+
+const int iXmax = 2000;
+const int iYmax = 2000;
+const int IterationMax = 200;
+
+1 threads:      3905 ms
+2 threads:      2005 ms
+4 threads:      1855 ms
+6 threads:      1767 ms
+8 threads:      1475 ms
+10 threads:     1277 ms
+12 threads:     1156 ms
+14 threads:     1009 ms
+16 threads:     908 ms
+
+flaga O3
+1 threads:      1334 ms
+2 threads:      676 ms
+4 threads:      648 ms
+6 threads:      616 ms
+8 threads:      519 ms
+10 threads:     467 ms
+12 threads:     390 ms
+14 threads:     361 ms
+16 threads:     316 ms
+
+const int IterationMax = 400;
+
+1 threads:      7224 ms
+2 threads:      3667 ms
+4 threads:      3570 ms
+6 threads:      3372 ms
+8 threads:      2882 ms
+10 threads:     2478 ms
+12 threads:     2206 ms
+14 threads:     1949 ms
+16 threads:     1766 ms
+
+flaga 03
+1 threads:      2514 ms
+2 threads:      1268 ms
+4 threads:      1260 ms
+6 threads:      1186 ms
+8 threads:      1020 ms
+10 threads:     880 ms
+12 threads:     774 ms
+14 threads:     713 ms
+16 threads:     629 ms
