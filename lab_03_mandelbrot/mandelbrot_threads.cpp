@@ -2,6 +2,7 @@
 #include <math.h>
 #include <vector>
 #include <thread>
+#include <chrono>
 
 const int iXmax = 800;
 const int iYmax = 800;
@@ -22,13 +23,16 @@ const double PixelWidth = (CxMax - CxMin) / iXmax;
 const double PixelHeight = (CyMax - CyMin) / iYmax;
 
 unsigned char theme[][3] = {
-
     {255, 255, 0},
     {255, 0, 255},
-    {0, 255, 255}};
+    {0, 255, 255},
+    {255, 0, 0},
+    {0, 255, 0},
+    {0, 0, 255},
+    {255, 255, 255},
+    {0, 0, 0}};
 
-// globalne dane obrazka
-std::vector<unsigned char> image(iXmax *iYmax * 3); // 3 bajty na pixel
+std::vector<unsigned char> image(iXmax *iYmax * 3);
 
 void calculate_mandelbrot__thread(int startY, int endY, int thread_number)
 {
@@ -70,7 +74,7 @@ void calculate_mandelbrot__thread(int startY, int endY, int thread_number)
             }
             else
             { /* exterior of Mandelbrot set = white */
-                int color_id = thread_number % 3;
+                int color_id = thread_number % 7;
 
                 color[0] = theme[color_id][0];
                 color[1] = theme[color_id][1];
@@ -84,26 +88,47 @@ void calculate_mandelbrot__thread(int startY, int endY, int thread_number)
     }
 }
 
-const int NUM_THREADS = 4;
-int main()
+void run_mandelbrot(int num_threads)
 {
     std::vector<std::thread> threads;
 
-    int rows_per_thread = iYmax / NUM_THREADS;
-    for (int i = 0; i < NUM_THREADS; ++i)
+    int rows_per_thread = iYmax / num_threads;
+
+    for (int i = 0; i < num_threads; ++i)
     {
         int startY = i * rows_per_thread;
         int endY = (i + 1) * rows_per_thread;
-        if (i == NUM_THREADS - 1)
+        if (i == num_threads - 1)
         {
-            endY = iYmax; // Last thread takes the remaining rows
+            endY = iYmax;
         }
         threads.push_back(std::thread(calculate_mandelbrot__thread, startY, endY, i));
     }
 
-    for (auto &t : threads)
+    for (std::thread &t : threads)
     {
         t.join();
+    }
+}
+
+// const int NUM_THREADS = 4;
+int main()
+{
+    std::vector<int> thread_c = {1, 2, 4, 6, 8, 10, 12, 14, 16};
+
+    for (auto num_threads : thread_c)
+    {
+        auto start_time = std::chrono::high_resolution_clock::now();
+        run_mandelbrot(num_threads);
+        run_mandelbrot(num_threads);
+        run_mandelbrot(num_threads);
+        auto end_time = std::chrono::high_resolution_clock::now();
+
+        auto elapsed_time = end_time - start_time;
+
+        auto elapsed_time_ms = std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_time).count();
+
+        printf("%d threads:\t%ld ms\n", num_threads, elapsed_time_ms);
     }
 
     // Save the image to a file

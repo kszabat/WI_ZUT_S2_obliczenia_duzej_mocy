@@ -1,0 +1,2 @@
+g++ -pthread mandelbrot_threads.cpp -o mandelbrot_threads_o3 -O3
+g++ -pthread mandelbrot_threads.cpp -o mandelbrot_threads
