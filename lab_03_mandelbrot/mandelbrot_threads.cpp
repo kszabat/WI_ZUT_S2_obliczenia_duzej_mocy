@@ -4,8 +4,8 @@
 #include <thread>
 #include <chrono>
 
-const int iXmax = 2000;
-const int iYmax = 2000;
+const int iXmax = 800;
+const int iYmax = 800;
 
 const double CxMin = -2.5;
 const double CxMax = 1.5;
@@ -49,7 +49,7 @@ void calculate_mandelbrot__thread(int startY, int endY, int thread_number)
         for (int iX = 0; iX < iXmax; iX++)
         {
             double Cx = CxMin + iX * PixelWidth;
-            /* initial value of orbit = critical point Z= 0 */
+
             Zx = 0.0;
             Zy = 0.0;
             Zx2 = Zx * Zx;
@@ -63,24 +63,24 @@ void calculate_mandelbrot__thread(int startY, int endY, int thread_number)
                 Zx2 = Zx * Zx;
                 Zy2 = Zy * Zy;
             };
-            /* compute  pixel color (24 bit = 3 bytes) */
+
             int pixel_id = (iY * iXmax + iX) * 3;
 
             if (Iteration == IterationMax)
-            { /*  interior of Mandelbrot set = black */
+            {
                 color[0] = 0;
                 color[1] = 0;
                 color[2] = 0;
             }
             else
-            { /* exterior of Mandelbrot set = white */
+            {
                 int color_id = thread_number % 7;
 
                 color[0] = theme[color_id][0];
                 color[1] = theme[color_id][1];
                 color[2] = theme[color_id][2];
             };
-            /*write color to the file*/
+
             image[(iY * iXmax + iX) * 3 + 0] = color[0];
             image[(iY * iXmax + iX) * 3 + 1] = color[1];
             image[(iY * iXmax + iX) * 3 + 2] = color[2];
@@ -111,10 +111,9 @@ void run_mandelbrot(int num_threads)
     }
 }
 
-// const int NUM_THREADS = 4;
 int main()
 {
-    std::vector<int> thread_c = {1, 2, 4,6,8,10,12,14,16};
+    std::vector<int> thread_c = {1, 2, 4, 6, 8, 10, 12};
 
     for (auto num_threads : thread_c)
     {
@@ -131,15 +130,14 @@ int main()
         printf("%d threads:\t%ld ms\n", num_threads, elapsed_time_ms);
     }
 
-    // Save the image to a file
     FILE *fp;
     char *filename = "new1_threads.ppm";
-    char *comment = "# "; /* comment should start with # */
-    /*create new file,give it a name and open it in binary mode  */
-    fp = fopen(filename, "wb"); /* b -  binary mode */
-    /*write ASCII header to the file*/
+    char *comment = "# ";
+
+    fp = fopen(filename, "wb");
+
     fprintf(fp, "P6\n %s\n %d\n %d\n %d\n", comment, iXmax, iYmax, MaxColorComponentValue);
-    /* compute and write image data bytes to the file*/
+
     fwrite(image.data(), 1, image.size(), fp);
     fclose(fp);
 
