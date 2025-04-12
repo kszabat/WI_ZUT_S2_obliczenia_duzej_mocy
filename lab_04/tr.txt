@@ -1,0 +1,23 @@
+    while (true)
+    {
+        // subtract 1 for the null
+        // terminator at the end
+        int valread = read(socket_fd, buffer, BUFFER_SIZE - 1);
+        if (valread <= 0)
+        {
+            std::cout << "Client disconnected" << '\n';
+            break;
+        }
+
+        buffer[valread] = '\0'; // Null-terminate the string
+        std::cout << "Message from client: " << buffer << '\n';
+
+        // Check for disconnect message
+        if (strcmp(buffer, "disconnect") == 0)
+        {
+            std::cout << "Client requested to disconnect" << '\n';
+            break;
+        }
+        // Clear the buffer for the next read
+        memset(buffer, 0, sizeof(buffer));
+    }
