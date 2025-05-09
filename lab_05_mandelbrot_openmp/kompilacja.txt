@@ -1,0 +1,1 @@
+g++ main_openmp.cpp -lgomp -fopenmp -O3
