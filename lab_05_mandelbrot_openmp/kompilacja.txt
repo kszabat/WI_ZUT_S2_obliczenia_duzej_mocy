@@ -1,1 +1,2 @@
 g++ main_openmp.cpp -lgomp -fopenmp -O3
+g++ pomiary_omp.cpp -lgomp -fopenmp -O3

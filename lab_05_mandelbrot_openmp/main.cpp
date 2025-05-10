@@ -10,13 +10,13 @@
 using namespace std;
 using namespace std::chrono;
 
-const int iYmax = 8000;
+const int iYmax = 3200;
 const int iXmax = iYmax;
 unsigned char color[iYmax][iXmax][3];
 
 
 int N = iYmax;
-int T = 4;
+int T = 10;
 
 std::vector<double> times(T);
 
@@ -81,9 +81,9 @@ void func(int tid)
             }
             else
             {                           /* exterior of Mandelbrot set = white */
-                color[iY][iX][0] = 255; /* Red*/
-                color[iY][iX][1] = 255; /* Green */
-                color[iY][iX][2] = 255; /* Blue */
+                color[iY][iX][0] = tid * 25; /* Red*/
+                color[iY][iX][1] = tid * 25;  /* Green */
+                color[iY][iX][2] = tid * 25;  /* Blue */
             };
         }
     }

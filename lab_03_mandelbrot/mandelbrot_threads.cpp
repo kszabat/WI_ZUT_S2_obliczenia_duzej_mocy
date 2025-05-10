@@ -3,9 +3,10 @@
 #include <vector>
 #include <thread>
 #include <chrono>
+#include <iostream>
 
-const int iXmax = 800;
-const int iYmax = 800;
+const int iXmax = 3200;
+const int iYmax = iXmax;
 
 const double CxMin = -2.5;
 const double CxMax = 1.5;
@@ -113,7 +114,7 @@ void run_mandelbrot(int num_threads)
 
 int main()
 {
-    std::vector<int> thread_c = {1, 2, 4, 6, 8, 10, 12};
+    std::vector<int> thread_c = {1, 2, 4, 8, 10};
 
     for (auto num_threads : thread_c)
     {
@@ -125,9 +126,10 @@ int main()
 
         auto elapsed_time = end_time - start_time;
 
-        auto elapsed_time_ms = std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_time).count();
+        double elapsed_time_sec = std::chrono::duration<double>(elapsed_time).count();
 
-        printf("%d threads:\t%ld ms\n", num_threads, elapsed_time_ms);
+        // printf("%d threads:\t%ld ms\n", num_threads, elapsed_time_sec);
+        std::cout << num_threads << " threads:\t" << elapsed_time_sec << " s" << std::endl;
     }
 
     FILE *fp;

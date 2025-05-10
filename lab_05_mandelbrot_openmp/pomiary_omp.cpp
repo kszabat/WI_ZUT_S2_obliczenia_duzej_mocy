@@ -29,7 +29,8 @@ unsigned char threadColors[][3] = {
 
 int main(int argc, char *argv[])
 {
-    if (argc != 3) {
+    if (argc != 3)
+    {
         std::cerr << "Użycie: " << argv[0] << " <rozmiar_obrazka> <liczba_wątków>\n";
         return 1;
     }
@@ -39,10 +40,12 @@ int main(int argc, char *argv[])
     const int num_threads = atoi(argv[2]);
 
     // Alokacja pamięci dla tablicy kolorów
-    unsigned char*** color = new unsigned char**[iYmax];
-    for (int i = 0; i < iYmax; ++i) {
-        color[i] = new unsigned char*[iXmax];
-        for (int j = 0; j < iXmax; ++j) {
+    unsigned char ***color = new unsigned char **[iYmax];
+    for (int i = 0; i < iYmax; ++i)
+    {
+        color[i] = new unsigned char *[iXmax];
+        for (int j = 0; j < iXmax; ++j)
+        {
             color[i][j] = new unsigned char[3];
         }
     }
@@ -59,7 +62,6 @@ int main(int argc, char *argv[])
     double PixelWidth = (CxMax - CxMin) / iXmax;
     double PixelHeight = (CyMax - CyMin) / iYmax;
     /* color component ( R or G or B) is coded from 0 to 255 */
-    /* it is 24 bit color RGB file */
     const int MaxColorComponentValue = 255;
     FILE *fp;
     char *filename = "new1.ppm";
@@ -67,32 +69,36 @@ int main(int argc, char *argv[])
     /* Z=Zx+Zy*i  ;   Z0 = 0 */
     double Zx, Zy;
     double Zx2, Zy2; /* Zx2=Zx*Zx;  Zy2=Zy*Zy  */
-    /*  */
     int Iteration;
     const int IterationMax = 200;
-    /* bail-out value , radius of circle ;  */
     const double EscapeRadius = 2;
     double ER2 = EscapeRadius * EscapeRadius;
     /*create new file,give it a name and open it in binary mode  */
-    fp = fopen(filename, "wb"); /* b -  binary mode */
+    fp = fopen(filename, "wb"); /* b - binary mode */
     /*write ASCII header to the file*/
     fprintf(fp, "P6\n %s\n %d\n %d\n %d\n", comment, iXmax, iYmax, MaxColorComponentValue);
-    /* compute and write image data bytes to the file*/
 
     double start = omp_get_wtime();
 
     omp_set_num_threads(num_threads);
 
-/* parallelize the outer loop with OpenMP */
-#pragma omp parallel private(iX, Cx, Zx, Zy, Zx2, Zy2, Iteration) shared(color)
+    // Alokacja tablicy na statystyki iteracji
+    long long *iterations_count = new long long[num_threads];
+    for (int i = 0; i < num_threads; i++)
+        iterations_count[i] = 0;
+
+    // parallelize the outer loop with OpenMP
+#pragma omp parallel private(iX, Cx, Zx, Zy, Zx2, Zy2, Iteration) shared(color, iterations_count)
     {
         int tid = omp_get_thread_num();
-        
+
         unsigned char r = threadColors[tid][0];
         unsigned char g = threadColors[tid][1];
         unsigned char b = threadColors[tid][2];
 
-#pragma omp for schedule(auto)
+        long long my_iter_count = 0; // lokalne zliczanie iteracji
+
+#pragma omp for schedule(dynamic, 100)
         for (iY = 0; iY < iYmax; iY++)
         {
             Cy = CyMin + iY * PixelHeight;
@@ -106,15 +112,16 @@ int main(int argc, char *argv[])
                 Zy = 0.0;
                 Zx2 = Zx * Zx;
                 Zy2 = Zy * Zy;
-                /* */
+
                 for (Iteration = 0; Iteration < IterationMax && ((Zx2 + Zy2) < ER2); Iteration++)
                 {
                     Zy = 2 * Zx * Zy + Cy;
                     Zx = Zx2 - Zy2 + Cx;
                     Zx2 = Zx * Zx;
                     Zy2 = Zy * Zy;
-                };
-   
+                    // my_iter_count++; // zliczamy każdą iterację pętli wewnętrznej
+                }
+
                 if (Iteration == IterationMax)
                 {
                     color[iY][iX][0] = 0;
@@ -123,12 +130,15 @@ int main(int argc, char *argv[])
                 }
                 else
                 {
-                    color[iY][iX][0] = r; 
-                    color[iY][iX][1] = g; 
-                    color[iY][iX][2] = b; 
+                    color[iY][iX][0] = r;
+                    color[iY][iX][1] = g;
+                    color[iY][iX][2] = b;
                 }
             }
         }
+
+        // zapisanie lokalnej liczby iteracji do tablicy globalnej
+        iterations_count[tid] += my_iter_count;
     }
 
     double end = omp_get_wtime();
@@ -138,17 +148,34 @@ int main(int argc, char *argv[])
     std::cout << "Liczba wątków: " << num_threads << "\n";
     std::cout << "Czas wykonania: " << elapsed << " s\n";
 
-    /*write color to the file*/
-    // for (int iY = 0; iY < iYmax; iY++) {
-    //     for (int iX = 0; iX < iXmax; iX++) {
-    //         fwrite(color[iY][iX], 1, 3, fp);
-    //     }
+    // wypisanie statystyk iteracji
+    // std::cout << "\nStatystyka iteracji pętli wewnętrznej:\n";
+    // long long total = 0;
+    // for (int i = 0; i < num_threads; i++) {
+    //     std::cout << "Wątek " << i << ": " << iterations_count[i] << " iteracji\n";
+    //     total += iterations_count[i];
     // }
+    // std::cout << "Suma wszystkich iteracji: " << total << "\n";
+
+    delete[] iterations_count;
+
+    // write color to the file (jeśli chcesz generować obrazek, odkomentuj)
+
+    for (int iY = 0; iY < iYmax; iY++)
+    {
+        for (int iX = 0; iX < iXmax; iX++)
+        {
+            fwrite(color[iY][iX], 1, 3, fp);
+        }
+    }
+
     fclose(fp);
 
     // Zwolnienie pamięci
-    for (int i = 0; i < iYmax; ++i) {
-        for (int j = 0; j < iXmax; ++j) {
+    for (int i = 0; i < iYmax; ++i)
+    {
+        for (int j = 0; j < iXmax; ++j)
+        {
             delete[] color[i][j];
         }
         delete[] color[i];
