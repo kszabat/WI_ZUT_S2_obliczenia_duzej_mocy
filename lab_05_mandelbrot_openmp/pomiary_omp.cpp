@@ -3,6 +3,7 @@
 #include <omp.h>
 #include <iostream>
 #include <cstdlib>
+#include <vector>
 
 unsigned char threadColors[][3] = {
     {255, 0, 0},
@@ -39,6 +40,10 @@ int main(int argc, char *argv[])
     const int iYmax = atoi(argv[1]);
     const int num_threads = atoi(argv[2]);
 
+    // std::cout << "dynami\n";
+
+    std::vector<long long> iterations_count(num_threads, 0);
+
     // Alokacja pamięci dla tablicy kolorów
     unsigned char ***color = new unsigned char **[iYmax];
     for (int i = 0; i < iYmax; ++i)
@@ -70,7 +75,7 @@ int main(int argc, char *argv[])
     double Zx, Zy;
     double Zx2, Zy2; /* Zx2=Zx*Zx;  Zy2=Zy*Zy  */
     int Iteration;
-    const int IterationMax = 200;
+    const int IterationMax = 2000;
     const double EscapeRadius = 2;
     double ER2 = EscapeRadius * EscapeRadius;
     /*create new file,give it a name and open it in binary mode  */
@@ -82,23 +87,17 @@ int main(int argc, char *argv[])
 
     omp_set_num_threads(num_threads);
 
-    // Alokacja tablicy na statystyki iteracji
-    long long *iterations_count = new long long[num_threads];
-    for (int i = 0; i < num_threads; i++)
-        iterations_count[i] = 0;
-
     // parallelize the outer loop with OpenMP
 #pragma omp parallel private(iX, Cx, Zx, Zy, Zx2, Zy2, Iteration) shared(color, iterations_count)
     {
         int tid = omp_get_thread_num();
+        long long my_iter_count = 0; // lokalne zliczanie iteracji
 
         unsigned char r = threadColors[tid][0];
         unsigned char g = threadColors[tid][1];
         unsigned char b = threadColors[tid][2];
 
-        long long my_iter_count = 0; // lokalne zliczanie iteracji
-
-#pragma omp for schedule(dynamic, 100)
+#pragma omp for schedule(static, 100)
         for (iY = 0; iY < iYmax; iY++)
         {
             Cy = CyMin + iY * PixelHeight;
@@ -119,8 +118,9 @@ int main(int argc, char *argv[])
                     Zx = Zx2 - Zy2 + Cx;
                     Zx2 = Zx * Zx;
                     Zy2 = Zy * Zy;
-                    // my_iter_count++; // zliczamy każdą iterację pętli wewnętrznej
                 }
+
+                my_iter_count += Iteration; // zliczanie iteracji dla każdego piksela
 
                 if (Iteration == IterationMax)
                 {
@@ -137,8 +137,7 @@ int main(int argc, char *argv[])
             }
         }
 
-        // zapisanie lokalnej liczby iteracji do tablicy globalnej
-        iterations_count[tid] += my_iter_count;
+        iterations_count[tid] = my_iter_count; // zapisanie lokalnego zliczania iteracji do globalnej tablicy
     }
 
     double end = omp_get_wtime();
@@ -148,16 +147,14 @@ int main(int argc, char *argv[])
     std::cout << "Liczba wątków: " << num_threads << "\n";
     std::cout << "Czas wykonania: " << elapsed << " s\n";
 
-    // wypisanie statystyk iteracji
-    // std::cout << "\nStatystyka iteracji pętli wewnętrznej:\n";
-    // long long total = 0;
-    // for (int i = 0; i < num_threads; i++) {
-    //     std::cout << "Wątek " << i << ": " << iterations_count[i] << " iteracji\n";
-    //     total += iterations_count[i];
-    // }
-    // std::cout << "Suma wszystkich iteracji: " << total << "\n";
-
-    delete[] iterations_count;
+    std::cout << "\nStatystyki iteracji na wątków:\n";
+    long long total_iterations = 0;
+    for (int i = 0; i < num_threads; ++i)
+    {
+        std::cout << "Wątek " << i << ": " << iterations_count[i] << " iteracji\n";
+        total_iterations += iterations_count[i];
+    }
+    std::cout << "Suma iteracji: " << total_iterations << "\n";
 
     // write color to the file (jeśli chcesz generować obrazek, odkomentuj)
 
