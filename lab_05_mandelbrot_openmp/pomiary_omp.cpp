@@ -97,7 +97,7 @@ int main(int argc, char *argv[])
         unsigned char g = threadColors[tid][1];
         unsigned char b = threadColors[tid][2];
 
-#pragma omp for schedule(static, 100)
+#pragma omp for schedule(static, 1000)
         for (iY = 0; iY < iYmax; iY++)
         {
             Cy = CyMin + iY * PixelHeight;
