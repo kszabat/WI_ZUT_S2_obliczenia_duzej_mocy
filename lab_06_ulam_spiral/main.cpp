@@ -87,13 +87,7 @@ int main()
     }
 
     // Write the image data to the file
-    for (int i = 0; i < MAX_SIZE; i++)
-    {
-        for (int j = 0; j < MAX_SIZE; j++)
-        {
-            fwrite(image[i][j], sizeof(unsigned char), 3, fp);
-        }
-    }
+    fwrite(image, sizeof(unsigned char), MAX_SIZE * MAX_SIZE * 3, fp);
 
     fclose(fp);
 }
