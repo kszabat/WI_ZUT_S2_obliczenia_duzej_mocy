@@ -40,7 +40,6 @@ int main(int argc, char *argv[])
     const int iYmax = atoi(argv[1]);
     const int num_threads = atoi(argv[2]);
 
-    // std::cout << "dynami\n";
 
     std::vector<long long> iterations_count(num_threads, 0);
 
