@@ -2,31 +2,42 @@
 #include <vector>
 #include <omp.h>
 #include <cmath>
-#include <algorithm>
 
-// pamiętać o omp set nested
-// OpenMP Ulam Spiral
 
-const int MAX_SIZE = 400; // Maximum size of the spiral
+const int MAX_SIZE = 400;
 const int NUM_OUTER_THREADS = 2;
 const int NUM_INNER_THREADS = 2;
 const int TOTAL_COLORS = NUM_OUTER_THREADS * NUM_INNER_THREADS;
-const int MAX_COLORS = 6; // Maximum number of colors
 
-// sprawdzić czy nie będzie szybciej na ciągłej tablicy rozmiar MAX_SIZE * MAX_SIZE * 3
 unsigned char image[MAX_SIZE][MAX_SIZE][3];
 const unsigned char WHITE[3] = {255, 255, 255};
 const unsigned char THREAD_COLORS[][3] = {
-    {255, 0, 0},
+    {204, 0, 204},
+    {255, 128, 0},
+    {255, 255, 0},
+    {54, 18, 128},
+    {0, 255, 255},
+    {0, 204, 204},
+    {128, 0, 255},
+    {128, 255, 0},
+    {255, 0, 128},
+    {18, 128, 54},
+    {128, 128, 128},
+    {192, 192, 192},
+    {64, 64, 64},
+    {128, 54, 18},
+    {0, 128, 255},
     {255, 0, 255},
+    {255, 0, 0},
     {0, 204, 0},
     {0, 0, 204},
-    {255, 255, 0},
-    {0, 255, 255}};
+    {204, 204, 0},
+    {255, 255, 255},
+
+};
 
 using namespace std;
 
-// Function to check if a number is prime
 int isprime(int n)
 {
     int p;
@@ -36,7 +47,6 @@ int isprime(int n)
     return n > 2;
 }
 
-// Function to get the Ulam spiral mapping
 int ulam_get_map(int x, int y, int n)
 {
     x -= (n - 1) / 2;
@@ -49,20 +59,23 @@ int ulam_get_map(int x, int y, int n)
 
 int main()
 {
+    double start_time, end_time;
+
     FILE *fp;
     char *filename = "new1.ppm";
     char *comment = "# ";
     fp = fopen(filename, "wb");
     fprintf(fp, "P6\n %s\n %d\n %d\n %d\n", comment, MAX_SIZE, MAX_SIZE, 255);
 
-    // Sprawdzić o co chodzi z tym nested - wiem jedynie, że musi być
     omp_set_nested(1);
 
-#pragma omp parallel for num_threads(2)
+    start_time = omp_get_wtime();
+
+#pragma omp parallel for num_threads(NUM_OUTER_THREADS)
     for (int i = 0; i < MAX_SIZE; i++)
     {
         const int outer_thread_id = omp_get_thread_num();
-#pragma omp parallel for num_threads(2)
+#pragma omp parallel for num_threads(NUM_INNER_THREADS)
         for (int j = 0; j < MAX_SIZE; j++)
         {
             const int inner_thread_id = omp_get_thread_num();
@@ -86,7 +99,11 @@ int main()
         }
     }
 
-    // Write the image data to the file
+    end_time = omp_get_wtime();
+
+    printf("Size of image: %d x %d\n", MAX_SIZE, MAX_SIZE);
+    printf("Execution time: %f seconds\n", end_time - start_time);
+
     fwrite(image, sizeof(unsigned char), MAX_SIZE * MAX_SIZE * 3, fp);
 
     fclose(fp);

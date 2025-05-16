@@ -1,1 +1,3 @@
-g++ main.cpp -lgomp -fopenmp -O3
+g++ main_2x2.cpp -lgomp -fopenmp -O3 -o main_2x2
+g++ main_4x4.cpp -lgomp -fopenmp -O3 -o main_4x4
+g++ main_horizontal.cpp -lgomp -fopenmp -O3 -o main_horizontal
