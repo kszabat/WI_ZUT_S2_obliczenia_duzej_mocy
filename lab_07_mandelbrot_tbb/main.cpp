@@ -47,8 +47,8 @@ int main()
 
     // Nie musi być [&] go tablica color jest już globalna
     tbb::parallel_for(tbb::blocked_range<int>(0, iYmax), [](const tbb::blocked_range<int> &range) {
-        std::thread::id this_id = std::this_thread::get_id();
-        std::cout << "Thread ID: " << this_id << "\n";
+        // std::thread::id this_id = std::this_thread::get_id();
+        // std::cout << "Thread ID: " << this_id << "\n";
         double Zx, Zy;
         double Zx2, Zy2; /* Zx2=Zx*Zx;  Zy2=Zy*Zy  */
         double Cx, Cy;
