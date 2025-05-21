@@ -5,8 +5,6 @@
 #include <chrono>
 #include <iostream>
 
-// kazdy watek ma zmierzyc swoj czas obliczen, na koncu program glowny ma odjac czas
-
 using namespace std;
 using namespace std::chrono;
 
