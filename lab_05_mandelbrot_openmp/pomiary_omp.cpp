@@ -74,7 +74,7 @@ int main(int argc, char *argv[])
     double Zx, Zy;
     double Zx2, Zy2; /* Zx2=Zx*Zx;  Zy2=Zy*Zy  */
     int Iteration;
-    const int IterationMax = 2000;
+    const int IterationMax = 200;
     const double EscapeRadius = 2;
     double ER2 = EscapeRadius * EscapeRadius;
     /*create new file,give it a name and open it in binary mode  */
@@ -96,7 +96,7 @@ int main(int argc, char *argv[])
         unsigned char g = threadColors[tid][1];
         unsigned char b = threadColors[tid][2];
 
-#pragma omp for schedule(static, 1000)
+#pragma omp for schedule(static, 100)
         for (iY = 0; iY < iYmax; iY++)
         {
             Cy = CyMin + iY * PixelHeight;

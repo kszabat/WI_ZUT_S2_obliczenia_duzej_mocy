@@ -3,10 +3,10 @@
 #include <omp.h>
 #include <iostream>
 
-#define NUM_THREADS 8
+#define NUM_THREADS 12
 
-const int iXmax = 800;
-const int iYmax = 800;
+const int iXmax = 20000;
+const int iYmax = iXmax;
 unsigned char color[iYmax][iXmax][3];
 
 unsigned char threadColors[][3] = {

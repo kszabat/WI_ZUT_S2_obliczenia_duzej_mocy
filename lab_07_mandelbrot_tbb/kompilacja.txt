@@ -2,3 +2,5 @@ g++ main.cpp -ltbb -O3
 
 potrzebna biblioteka
     sudo apt install libtbb-dev
+
+g++ main_openmp.cpp -lgomp -fopenmp -O3

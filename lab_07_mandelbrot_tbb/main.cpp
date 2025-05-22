@@ -3,14 +3,14 @@
 #include <vector>
 #include <chrono>
 #include <iostream>
-#include <tbb/tbb.h>
-// #include <tbb/parallel_for.h>
-// #include <tbb/blocked_range.h>
+#include <tbb/parallel_for.h>
+#include <tbb/blocked_range.h>
+#include <tbb/tick_count.h>
 
 using namespace std;
 using namespace std::chrono;
 
-const int iYmax = 3200;
+const int iYmax = 24000;
 const int iXmax = iYmax;
 unsigned char color[iYmax][iXmax][3];
 
@@ -46,9 +46,9 @@ int main()
     tbb::tick_count start = tbb::tick_count::now();
 
     // Nie musi być [&] go tablica color jest już globalna
-    tbb::parallel_for(tbb::blocked_range<int>(0, iYmax), [](const tbb::blocked_range<int> &range) {
-        // std::thread::id this_id = std::this_thread::get_id();
-        // std::cout << "Thread ID: " << this_id << "\n";
+    tbb::parallel_for(tbb::blocked_range<int>(0, iYmax), [](const tbb::blocked_range<int> &range)
+                      {
+
         double Zx, Zy;
         double Zx2, Zy2; /* Zx2=Zx*Zx;  Zy2=Zy*Zy  */
         double Cx, Cy;
@@ -86,19 +86,18 @@ int main()
                     color[iY][iX][2] = 0;
                 }
                 else
-                {                           /* exterior of Mandelbrot set = white */
-                    color[iY][iX][0] = MaxColorComponentValue; /* Red*/
-                    color[iY][iX][1] = MaxColorComponentValue; /* Green */
-                    color[iY][iX][2] = MaxColorComponentValue; /* Blue */
+                {                           
+                    color[iY][iX][0] = MaxColorComponentValue; 
+                    color[iY][iX][1] = MaxColorComponentValue; 
+                    color[iY][iX][2] = MaxColorComponentValue; 
                 };
             }
-        }
-    });
+        } });
 
     tbb::tick_count finish = tbb::tick_count::now();
-    double elapsed = (finish - start).seconds() * 1000; // Convert to milliseconds
+    double elapsed = (finish - start).seconds(); 
 
-    cout << "Elapsed time: " << elapsed << " ms\n";
+    cout << "Elapsed time: " << elapsed << " s\n";
 
     fwrite(color, 1, 3 * iYmax * iXmax, fp);
     fclose(fp);
