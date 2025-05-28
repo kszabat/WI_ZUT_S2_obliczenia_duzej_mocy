@@ -1,0 +1,6 @@
+dnf install OpenCL-ICD-Loader-devel
+dnf install clinfo
+dnf install opencl-headers
+dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda
+
+reboot
