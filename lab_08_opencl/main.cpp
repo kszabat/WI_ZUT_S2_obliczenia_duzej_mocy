@@ -61,6 +61,8 @@ int main()
         std::cout << " Compute Units: " << computeUnits << std::endl;
     }
 
+    
+
     return 0;
     
 }
