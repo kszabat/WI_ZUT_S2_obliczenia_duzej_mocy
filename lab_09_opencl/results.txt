@@ -1,0 +1,3 @@
+Number of threads: 12
+Elapsed time (threads): 3028.47ms
+Elapsed time (threads, transposed): 3.19757ms

@@ -1,1 +1,4 @@
-g++ main.cpp  -lOpenCL
+g++ main_gpu.cpp  -lOpenCL -o gpu.out
+
+g++ -I -O3 main_cpu.cpp - cpu.out
+g++ -I -O3 -mavx2 main_cpu.cpp -o cpu_vec.out
