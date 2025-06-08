@@ -1,8 +1,8 @@
 Number of threads: 10
-Elapsed time (static): 4.84504s
-Elapsed time (dynamic, linear, transposed): 1.07251s
-Elapsed time (Eigen): 1.09154s
+Elapsed time (static): 57.5327s
+Elapsed time (dynamic, linear, transposed): 12.7378s
+Elapsed time (Eigen): 23.4831s
 Number of threads: 12
-Elapsed time (static): 4.209s
-Elapsed time (dynamic, linear, transposed): 1.23106s
-Elapsed time (Eigen): 1.05168s
+Elapsed time (static): 59.1571s
+Elapsed time (dynamic, linear, transposed): 18.4465s
+Elapsed time (Eigen): 23.755s

@@ -8,7 +8,7 @@
 
 std::ofstream file("results.txt");
 
-const int MATRIX_SIZE = 3200;
+const int MATRIX_SIZE = 6400;
 int THREADS_NUMBER;
 
 // Dynamic (fragmented)
