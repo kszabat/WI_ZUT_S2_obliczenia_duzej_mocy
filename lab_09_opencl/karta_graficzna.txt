@@ -1,0 +1,42 @@
+N=12800
+localSize[] = {8, 8}
+17717 ms
+localSize[] = {16, 16}
+11180 ms
+localSize[] = {32, 32}
+9194 ms
+
+N=6400
+localSize[] = {8, 8}
+2151 ms
+localSize[] = {16, 16}
+1479 ms
+localSize[] = {32, 32}
+1212 ms
+
+
+N=3200
+localSize[] = {8, 8}
+306 ms
+localSize[] = {16, 16}
+214 ms
+localSize[] = {32, 32}
+156 ms
+
+
+N=2048
+localSize[] = {8, 8}
+76 ms
+localSize[] = {16, 16}
+60 ms
+localSize[] = {32, 32}
+62 ms
+
+
+N=1024
+localSize[] = {8, 8}
+11 ms
+localSize[] = {16, 16}
+9 ms
+localSize[] = {32, 32}
+9 ms

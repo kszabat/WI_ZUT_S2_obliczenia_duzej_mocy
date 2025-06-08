@@ -60,7 +60,7 @@ cl_platform_id getOpenCLPlatformByIndex(int index)
 int main()
 {
     // Inicjalizacja danych macierzy
-    const unsigned int M = 6400, N = 6400, K = 6400;
+    const unsigned int M = 12800, N = 12800, K = 12800; // Wymiary macierzy
     std::vector<float> A(N * N, 1.0f); // Macierz A
     std::vector<float> B(N * N, 1.0f); // Macierz B
     std::vector<float> C(N * N, 0.0f); // Macierz wynikowa C
@@ -92,7 +92,6 @@ int main()
     cl_uint compute_units;
     clGetDeviceInfo(device, CL_DEVICE_MAX_COMPUTE_UNITS, sizeof(cl_uint), &compute_units, NULL);
     std::cout << "Compute Units: " << compute_units << std::endl;
-
 
     cl_context context = clCreateContext(nullptr, 1, &device, nullptr, nullptr, &err);
     cl_queue_properties properties[] = {0}; // Brak specjalnych właściwości
@@ -126,7 +125,8 @@ int main()
 
     // Ustawienie rozmiaru grupy roboczej i globalnego rozmiaru
     size_t globalSize[] = {M, N};
-    size_t localSize[] = {16, 16}; // Wymiary grupy roboczej
+    size_t ls = 8;                 // Rozmiar lokalnej grupy roboczej
+    size_t localSize[] = {ls, ls}; // Wymiary grupy roboczej
     // Uruchomienie kernela
     auto start = std::chrono::high_resolution_clock::now();
     err = clEnqueueNDRangeKernel(queue, kernel, 2, nullptr, globalSize, localSize, 0, nullptr, nullptr);
@@ -149,6 +149,5 @@ int main()
     clReleaseContext(context);
     return 0;
 }
-
 
 // z zadania 1 wybrać najszybsze wyniki
