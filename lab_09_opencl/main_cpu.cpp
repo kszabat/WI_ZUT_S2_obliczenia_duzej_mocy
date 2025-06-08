@@ -4,36 +4,82 @@
 #include <chrono>
 #include <random>
 #include <fstream>
+#include <Eigen/Dense>
 
 std::ofstream file("results.txt");
 
-int MATRIX_SIZE = 1024;
+const int MATRIX_SIZE = 3200;
 int THREADS_NUMBER;
 
-std::vector<std::vector<int>> left_matrix;
-std::vector<std::vector<int>> right_matrix;
-std::vector<std::vector<int>> transposed_right_matrix;
-std::vector<std::vector<int>> result_matrix;
+// Dynamic (fragmented)
+std::vector<std::vector<int>> left_matrix_fragmented;
+std::vector<std::vector<int>> right_matrix_fragmented;
+std::vector<std::vector<int>> transposed_right_matrix_fragmented;
+std::vector<std::vector<int>> result_matrix_fragmented;
+
+// Dynamic (linear)
+std::vector<int> left_matrix_linear;
+std::vector<int> right_matrix_linear;
+std::vector<int> transposed_right_matrix_linear;
+std::vector<int> result_matrix_linear;
+
+// Static
+int left_matrix_static[MATRIX_SIZE][MATRIX_SIZE];
+int right_matrix_static[MATRIX_SIZE][MATRIX_SIZE];
+int transposed_right_matrix_static[MATRIX_SIZE][MATRIX_SIZE];
+int result_matrix_static[MATRIX_SIZE][MATRIX_SIZE];
+
+// Eigen matrices
+Eigen::MatrixXi left_matrix_eigen(MATRIX_SIZE, MATRIX_SIZE);
+Eigen::MatrixXi right_matrix_eigen(MATRIX_SIZE, MATRIX_SIZE);
+Eigen::MatrixXi transposed_right_matrix_eigen(MATRIX_SIZE, MATRIX_SIZE);
+Eigen::MatrixXi result_matrix_eigen(MATRIX_SIZE, MATRIX_SIZE);
 
 void generate_matrices(int size = MATRIX_SIZE)
 {
-    left_matrix = std::vector<std::vector<int>>(size, std::vector<int>(size));
-    right_matrix = std::vector<std::vector<int>>(size, std::vector<int>(size));
-    transposed_right_matrix = std::vector<std::vector<int>>(size, std::vector<int>(size));
-    result_matrix = std::vector<std::vector<int>>(size, std::vector<int>(size));
+    // Dynamic (fragmented)
+    left_matrix_fragmented = std::vector<std::vector<int>>(size, std::vector<int>(size));
+    right_matrix_fragmented = std::vector<std::vector<int>>(size, std::vector<int>(size));
+    transposed_right_matrix_fragmented = std::vector<std::vector<int>>(size, std::vector<int>(size));
+    result_matrix_fragmented = std::vector<std::vector<int>>(size, std::vector<int>(size));
+
+    // Dynamic (linear)
+    left_matrix_linear = std::vector<int>(size * size);
+    right_matrix_linear = std::vector<int>(size * size);
+    transposed_right_matrix_linear = std::vector<int>(size * size);
+    result_matrix_linear = std::vector<int>(size * size);
 
     for (int i = 0; i < size; i++)
     {
         for (int j = 0; j < size; j++)
         {
-            left_matrix[i][j] = 1;
-            right_matrix[i][j] = 1;
-            transposed_right_matrix[j][i] = 1;
+            const int random_number1 = 1;
+            const int random_number2 = 1;
+
+            // Dynamic (fragmented)
+            left_matrix_fragmented[i][j] = random_number1;
+            right_matrix_fragmented[i][j] = random_number2;
+            transposed_right_matrix_fragmented[j][i] = random_number2;
+
+            // Dynamic (linear)
+            left_matrix_linear[i * size + j] = random_number1;
+            right_matrix_linear[i * size + j] = random_number2;
+            transposed_right_matrix_linear[j * size + i] = random_number2;
+
+            // Static
+            left_matrix_static[i][j] = random_number1;
+            right_matrix_static[i][j] = random_number2;
+            transposed_right_matrix_static[j][i] = random_number2;
+
+            // Eigen
+            left_matrix_eigen(i, j) = random_number1;
+            right_matrix_eigen(i, j) = random_number2;
+            transposed_right_matrix_eigen(j, i) = random_number2;
         }
     }
 }
 
-void multiply_matrices_standard(int start = 0, int end = MATRIX_SIZE)
+void multiply_matrices_static(int start = 0, int end = MATRIX_SIZE)
 {
     for (int i = start; i < end; i++)
     {
@@ -42,14 +88,14 @@ void multiply_matrices_standard(int start = 0, int end = MATRIX_SIZE)
             int sum = 0;
             for (int k = 0; k < MATRIX_SIZE; k++)
             {
-                sum += left_matrix[i][k] * right_matrix[k][j];
+                sum += left_matrix_static[i][k] * right_matrix_static[k][j];
             }
-            result_matrix[i][j] = sum;
+            result_matrix_static[i][j] = sum;
         }
     }
 }
 
-void multiply_matrices_transposed(int start = 0, int end = MATRIX_SIZE)
+void multiply_matrices_dynamic_fragmented(int start = 0, int end = MATRIX_SIZE)
 {
     for (int i = start; i < end; i++)
     {
@@ -58,33 +104,74 @@ void multiply_matrices_transposed(int start = 0, int end = MATRIX_SIZE)
             int sum = 0;
             for (int k = 0; k < MATRIX_SIZE; k++)
             {
-                sum += left_matrix[i][k] * transposed_right_matrix[j][k];
+                sum += left_matrix_fragmented[i][k] * right_matrix_fragmented[k][j];
             }
-            result_matrix[i][j] = sum;
+            result_matrix_fragmented[i][j] = sum;
         }
     }
 }
 
-void multiply_matrices_threads(bool transposed = false)
+void multiply_matrices_dynamic_linear(int start = 0, int end = MATRIX_SIZE)
 {
-    std::thread threads[THREADS_NUMBER];
+    for (int i = start; i < end; i++)
+    {
+        for (int j = 0; j < MATRIX_SIZE; j++)
+        {
+            int sum = 0;
+            for (int k = 0; k < MATRIX_SIZE; k++)
+            {
+                sum += left_matrix_linear[i * MATRIX_SIZE + k] * right_matrix_linear[k * MATRIX_SIZE + j];
+            }
+            result_matrix_linear[i * MATRIX_SIZE + j] = sum;
+        }
+    }
+}
+
+void multiply_matrices_dynamic_linear_transposed(int start = 0, int end = MATRIX_SIZE)
+{
+    for (int i = start; i < end; i++)
+    {
+        for (int j = 0; j < MATRIX_SIZE; j++)
+        {
+            int sum = 0;
+            for (int k = 0; k < MATRIX_SIZE; k++)
+            {
+                sum += left_matrix_linear[i * MATRIX_SIZE + k] * transposed_right_matrix_linear[j * MATRIX_SIZE + k];
+            }
+            result_matrix_linear[i * MATRIX_SIZE + j] = sum;
+        }
+    }
+}
+
+void multiply_matrices_eigen(int start = 0, int end = MATRIX_SIZE)
+{
+    for (int i = start; i < end; i++)
+    {
+        result_matrix_eigen.row(i) = left_matrix_eigen.row(i) * right_matrix_eigen;
+    }
+}
+
+void multiply_matrices_threads(
+    int start = 0,
+    int end = MATRIX_SIZE,
+    void (*multiply_matrices_func)(int, int) = multiply_matrices_dynamic_fragmented)
+{
+    std::vector<std::thread> threads = std::vector<std::thread>(THREADS_NUMBER);
 
     const int rows_per_thread = MATRIX_SIZE / THREADS_NUMBER;
     const int remaining_rows = MATRIX_SIZE % THREADS_NUMBER;
 
-    void (*multiply_function)(int, int) = transposed ? multiply_matrices_transposed : multiply_matrices_standard;
-
     for (int i = 0; i < THREADS_NUMBER; i++)
     {
-        const int start = i * rows_per_thread;
-        int end = (i + 1) * rows_per_thread;
+        const int start_row = i * rows_per_thread;
+        int end_row = (i + 1) * rows_per_thread;
 
         if (i == THREADS_NUMBER - 1)
         {
-            end += remaining_rows;
+            end_row += remaining_rows;
         }
 
-        threads[i] = std::thread(multiply_function, start, end);
+        threads[i] = std::thread(multiply_matrices_func, start_row, end_row);
     }
 
     for (int i = 0; i < THREADS_NUMBER; i++)
@@ -98,30 +185,36 @@ void main_threads_func()
     std::cout << "Number of threads: " << THREADS_NUMBER << std::endl;
     file << "Number of threads: " << THREADS_NUMBER << std::endl;
 
+    // Static
     auto start = std::chrono::high_resolution_clock::now();
-    multiply_matrices_threads(false);
+    multiply_matrices_threads(0, MATRIX_SIZE, multiply_matrices_static);
     auto end = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed_seconds = end - start;
+    std::cout << "Elapsed time (static): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (static): " << elapsed_seconds.count() << "s\n";
 
-    // time in milliseconds
-    std::chrono::duration<double, std::milli> elapsed_seconds = end - start;
-    std::cout << "Elapsed time (threads): " << elapsed_seconds.count() << "ms\n";
-    file << "Elapsed time (threads): " << elapsed_seconds.count() << "ms\n";
-
+    // Dynamic (linear, transposed)
     start = std::chrono::high_resolution_clock::now();
-    multiply_matrices_threads(true);
+    multiply_matrices_threads(0, MATRIX_SIZE, multiply_matrices_dynamic_linear_transposed);
     end = std::chrono::high_resolution_clock::now();
-
     elapsed_seconds = end - start;
-    // time in milliseconds
-    std::cout << "Elapsed time (threads, transposed): " << elapsed_seconds.count() << "ms\n";
-    file << "Elapsed time (threads, transposed): " << elapsed_seconds.count() << "ms\n";
+    std::cout << "Elapsed time (dynamic, linear, transposed): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (dynamic, linear, transposed): " << elapsed_seconds.count() << "s\n";
+
+    // Eigen
+    start = std::chrono::high_resolution_clock::now();
+    multiply_matrices_threads(0, MATRIX_SIZE, multiply_matrices_eigen);
+    end = std::chrono::high_resolution_clock::now();
+    elapsed_seconds = end - start;
+    std::cout << "Elapsed time (Eigen): " << elapsed_seconds.count() << "s\n";
+    file << "Elapsed time (Eigen): " << elapsed_seconds.count() << "s\n";
 }
 
 int main()
 {
     generate_matrices();
 
-    for (int i = 1; i <= 16; i *= 2)
+    for (int i = 10; i <= 12; i += 2)
     {
         THREADS_NUMBER = i;
         main_threads_func();

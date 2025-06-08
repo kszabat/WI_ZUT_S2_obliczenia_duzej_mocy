@@ -40,3 +40,53 @@ localSize[] = {16, 16}
 9 ms
 localSize[] = {32, 32}
 9 ms
+
+
+
+N = 1024
+Number of threads: 8
+Elapsed time (static): 0.142249s
+Elapsed time (dynamic, linear, transposed): 0.0312444s
+Elapsed time (Eigen): 0.0365541s
+Number of threads: 10
+Elapsed time (static): 0.110109s
+Elapsed time (dynamic, linear, transposed): 0.0276776s
+Elapsed time (Eigen): 0.0312775s
+Number of threads: 12
+Elapsed time (static): 0.129502s
+Elapsed time (dynamic, linear, transposed): 0.0276312s
+Elapsed time (Eigen): 0.026193s
+
+N = 2048
+Number of threads: 8
+Elapsed time (static): 1.4875s
+Elapsed time (dynamic, linear, transposed): 0.33735s
+Elapsed time (Eigen): 0.302584s
+Number of threads: 10
+Elapsed time (static): 1.21223s
+Elapsed time (dynamic, linear, transposed): 0.328797s
+Elapsed time (Eigen): 0.275938s
+Number of threads: 12
+Elapsed time (static): 1.22936s
+Elapsed time (dynamic, linear, transposed): 0.278669s
+Elapsed time (Eigen): 0.224902s
+
+N = 3200
+Number of threads: 10
+Elapsed time (static): 4.84504s
+Elapsed time (dynamic, linear, transposed): 1.07251s
+Elapsed time (Eigen): 1.09154s
+Number of threads: 12
+Elapsed time (static): 4.209s
+Elapsed time (dynamic, linear, transposed): 1.23106s
+Elapsed time (Eigen): 1.05168s
+
+N = 6400
+Number of threads: 10
+Elapsed time (static): 58.575s
+Elapsed time (dynamic, linear, transposed): 9.86197s
+Elapsed time (Eigen): 26.5663s
+Number of threads: 12
+Elapsed time (static): 49.1259s
+Elapsed time (dynamic, linear, transposed): 15.7128s
+Elapsed time (Eigen): 25.6406s
